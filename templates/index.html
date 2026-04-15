@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Music Party - Accueil</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <h1>Music Party Collaborative</h1>
+        <p class="muted">Crée une salle, partage le code, et votez en direct.</p>
+        <p><a class="btn" href="{{ url_for('settings_page') }}">Paramètres API</a></p>
+      </header>
+
+      {% if error %}
+      <section class="card error">
+        {{ error }}
+      </section>
+      {% endif %}
+      {% if jamendo_enabled %}
+      <section class="card">
+        Jamendo activé.
+      </section>
+      {% endif %}
+
+      <section class="grid-two">
+        <section class="card">
+          <h2>Créer une session (Admin)</h2>
+          <form method="post" action="{{ url_for('create_room') }}" class="form-col">
+            <label>
+              <span>Nom admin</span>
+              <input name="admin_name" placeholder="DJ Alex" required />
+            </label>
+            <button class="btn primary" type="submit">Créer la salle</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Rejoindre une session (Invité)</h2>
+          <form method="post" action="{{ url_for('join') }}" class="form-col">
+            <label>
+              <span>Code salle</span>
+              <input name="room_code" placeholder="AB12CD" required />
+            </label>
+            <label>
+              <span>Pseudo</span>
+              <input name="nickname" placeholder="Sami" required />
+            </label>
+            <button class="btn" type="submit">Rejoindre</button>
+          </form>
+        </section>
+
+      </section>
+    </main>
+  </body>
+</html>

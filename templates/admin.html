@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin {{ room.room_code }} - Music Party</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <main class="container">
+      <header class="topbar">
+        <div>
+          <div class="kicker">Salle admin</div>
+          <h1>{{ room.room_code }}</h1>
+          <div class="muted">Connecté en tant que {{ nickname }} (DJ)</div>
+        </div>
+        <a class="btn" href="{{ url_for('index') }}">Retour</a>
+      </header>
+
+      <section class="card">
+        <h2>Importer une musique (mp3 / wav / ogg)</h2>
+        <form id="uploadForm" class="add-grid" enctype="multipart/form-data">
+          <input type="hidden" id="roomCodeUpload" value="{{ room.room_code }}" />
+          <label>
+            <span>Fichier audio local</span>
+            <input type="file" id="audioFile" accept=".mp3,.wav,.ogg,audio/*" required />
+          </label>
+          <button class="btn primary" type="submit">Uploader</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Ajouter une musique (bibliothèque locale)</h2>
+        <form id="addSongForm" class="add-grid">
+          <input type="hidden" id="roomCode" value="{{ room.room_code }}" />
+          <label>
+            <span>Fichier audio</span>
+            <select id="filePath" required>
+              <option value="">Choisir un titre...</option>
+              {% for t in tracks %}
+              <option value="{{ t.file_path }}">{{ t.artist }} - {{ t.title }}</option>
+              {% endfor %}
+            </select>
+          </label>
+          <label>
+            <span>Titre (optionnel)</span>
+            <input id="title" placeholder="Titre personnalisé" />
+          </label>
+          <label>
+            <span>Artiste (optionnel)</span>
+            <input id="artist" placeholder="Artiste" />
+          </label>
+          <button class="btn primary" type="submit">Ajouter</button>
+        </form>
+      </section>
+      {% if jamendo_enabled %}
+      <section class="card">
+        <h2>Recherche musique en ligne (Jamendo)</h2>
+        <form id="jamendoForm" class="add-grid">
+          <label>
+            <span>Recherche</span>
+            <input id="jamendoQuery" placeholder="Ex: electro, house, chill" />
+          </label>
+          <button class="btn" type="submit">Rechercher</button>
+        </form>
+        <ul id="jamendoResults" class="songs"></ul>
+      </section>
+      {% endif %}
+
+      <section class="grid">
+        <section class="card">
+          <div class="section-row">
+            <h2>Lecture en cours</h2>
+            <div class="actions">
+              <button id="togglePlayBtn" class="btn">Pause / Reprendre</button>
+              <button id="nextBtn" class="btn primary">Musique suivante</button>
+            </div>
+          </div>
+          <div id="currentSong" class="muted">Aucune musique en cours</div>
+          <audio id="audioPlayer" controls autoplay></audio>
+          <div id="status" class="muted"></div>
+        </section>
+
+        <section class="card">
+          <h2>Playlist (votes en direct)</h2>
+          <ul id="queueList" class="songs"></ul>
+        </section>
+      </section>
+    </main>
+
+    <script>
+      window.PARTY_DATA = {
+        roomCode: {{ room.room_code|tojson }},
+        isAdmin: true,
+        jamendoEnabled: {{ jamendo_enabled|tojson }},
+        state: {{ state|tojson }}
+      };
+    </script>
+    <script src="{{ url_for('static', filename='js/room.js') }}?v=2"></script>
+  </body>
+</html>

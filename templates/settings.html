@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Paramètres - Music Party</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="topbar">
+        <div>
+          <div class="kicker">Configuration</div>
+          <h1>Paramètres API</h1>
+          <div class="muted">Configurer Jamendo sans terminal.</div>
+        </div>
+        <a class="btn" href="{{ url_for('index') }}">Retour</a>
+      </header>
+
+      {% if saved %}
+      <section class="card">
+        Paramètres enregistrés.
+      </section>
+      {% endif %}
+
+      <section class="card">
+        <h2>Jamendo</h2>
+        <form method="post" action="{{ url_for('save_settings') }}" class="form-col">
+          <label>
+            <span>JAMENDO_CLIENT_ID</span>
+            <input name="jamendo_client_id" value="{{ jamendo_client_id }}" placeholder="ex: 12345678" />
+          </label>
+          <button class="btn primary" type="submit">Enregistrer</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>
